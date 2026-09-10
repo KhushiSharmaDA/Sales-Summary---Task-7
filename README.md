@@ -1,45 +1,56 @@
-Sales Summary Analysis using SQLite & Python
+# Product Sales Summary (SQLite + Python)
 
-This project demonstrates how to use SQL within Python to analyze sales data stored in a SQLite database.
+Sales summary analysis using SQL inside Python to aggregate product-wise quantity and revenue from transaction-level data.
 
-🔍 Objective
+## Objective
 
-To identify product-wise total quantity sold and total revenue by aggregating transaction-level sales data, and to visualize the results for quick business insights.
+Identify total quantity sold and total revenue per product by aggregating transaction-level sales data, then visualize the results for quick business insights.
 
-🛠 Tools & Technologies
+## Tools & Technologies
 
-Python
+- Python
+- SQLite (`sqlite3`)
+- Pandas
+- Matplotlib
+- Jupyter Notebook
 
-SQLite (sqlite3)
+## What This Project Does
 
-Pandas
+1. Creates a SQLite database and a `sales` table
+2. Inserts sample sales transaction data
+3. Runs a SQL query with `SUM()` and `GROUP BY` to calculate:
+   - Total quantity sold per product
+   - Total revenue per product
+4. Loads the SQL results into a pandas DataFrame
+5. Visualizes product-wise sales with a bar chart
 
-Matplotlib
+## Example Query
 
-Jupyter Notebook
+```sql
+SELECT
+    product,
+    SUM(quantity) AS total_quantity,
+    SUM(quantity * price) AS total_revenue
+FROM sales
+GROUP BY product
+```
 
-📁 What this project does
+## Key Learning Outcomes
 
-Creates a SQLite database and sales table
+- Writing and executing SQL queries inside Python
+- Aggregating transactional data for business analysis
+- Integrating a database directly with pandas (`pd.read_sql_query`)
+- Building basic visualizations for decision-making
 
-Inserts sample sales transaction data
+## Files
 
-Executes SQL queries using SUM and GROUP BY to calculate:
+- `sales_task.ipynb` — full notebook (creates DB, runs query, plots chart)
+- `sales_task.pdf` — rendered PDF version of the notebook
 
-Total quantity sold per product
+## How to Run
 
-Total revenue per product
-
-Loads SQL results into pandas DataFrame
-
-Visualizes product-wise sales using a bar chart
-
-📈 Key Learning Outcomes
-
-Writing and executing SQL queries inside Python
-
-Aggregating transactional data for business analysis
-
-Integrating databases with pandas
-
-Creating basic data visualizations for decision-making
+```bash
+pip install pandas matplotlib
+jupyter notebook sales_task.ipynb
+```
+Runs end-to-end — no external data file needed, the notebook creates its own sample database.
